@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { offers } from '../../data';
+const { offerSlug } = Astro.params;
+const offer = offers.find(o=>o.slug===offerSlug);
+if(!offer) return Astro.redirect('/comparadores');
+const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://utiliotools.com/"},{"@type":"ListItem","position":2,"name":"Oferta","item":`https://utiliotools.com/o/${offer.slug}`}]};
+---
+<BaseLayout title={`${offer.name} | Ficha`}>
+  <h2>{offer.name}</h2><p>{offer.summary}</p><p>Última actualización: {offer.updatedAt}</p>
+  <p>Pros: {offer.pros.join(', ')}</p><p>Contras: {offer.cons.join(', ')}</p>
+  <a class="btn" href={`https://utiliotools-worker.example/go/${offer.slug}`}>Ir a la oferta</a>
+  <LeadForm categorySlug={offer.categorySlug} offerSlug={offer.slug} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)}></script>
+</BaseLayout>

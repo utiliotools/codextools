@@ -1,0 +1,21 @@
+---
+const { categorySlug, offerSlug } = Astro.props;
+---
+<form class="card" onsubmit="sendLead(event)">
+  <h3>Solicitar presupuesto</h3>
+  <input name="name" placeholder="Nombre" required />
+  <input name="email" type="email" placeholder="Email" required />
+  <textarea name="message" placeholder="Cuéntanos qué necesitas"></textarea>
+  <button>Enviar</button>
+  <p id="lead-status"></p>
+  <script define:vars={{ categorySlug, offerSlug }}>
+    async function sendLead(e){
+      e.preventDefault();
+      const f = e.target;
+      const body = {name:f.name.value,email:f.email.value,message:f.message.value,categorySlug,offerSlug,consent:true,turnstileToken:'demo_turnstile_token_12345'};
+      const r = await fetch('https://utiliotools-worker.example/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      document.getElementById('lead-status').textContent = r.ok ? 'Lead enviado' : 'Error';
+    }
+    window.sendLead = sendLead;
+  </script>
+</form>

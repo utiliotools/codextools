@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { categories, offers } from '../../data';
+const { categorySlug } = Astro.params;
+const category = categories.find(c=>c.slug===categorySlug);
+if(!category) return Astro.redirect('/comparadores');
+const categoryOffers = offers.filter(o=>o.categorySlug===categorySlug);
+const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://utiliotools.com/"},{"@type":"ListItem","position":2,"name":category.name,"item":`https://utiliotools.com/c/${category.slug}`}]};
+---
+<BaseLayout title={`${category.name} | UtilioTools`}>
+  <h2>{category.name}</h2><p>{category.intro}</p><p>Última actualización: {category.updatedAt}</p>
+  <table class="tbl"><tr><th>Oferta</th><th>Resumen</th><th>Acción</th></tr>{categoryOffers.map(o=><tr><td><a href={`/o/${o.slug}`}>{o.name}</a></td><td>{o.summary}</td><td><a href={`https://utiliotools-worker.example/go/${o.slug}`}>Ir a oferta</a></td></tr>)}</table>
+  <h3>FAQs</h3>{category.faqs.map(f=><p><strong>{f[0]}</strong> {f[1]}</p>)}
+  <p>Metodología: comparación por calidad/precio y transparencia.</p>
+  <LeadForm categorySlug={category.slug} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)}></script>
+</BaseLayout>

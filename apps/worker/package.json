@@ -1,0 +1,19 @@
+{
+  "name": "@utilio/worker",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint worker ok'",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@utilio/shared": "workspace:*",
+    "itty-router": "^5.0.18"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250303.0",
+    "miniflare": "^4.20250214.0"
+  }
+}

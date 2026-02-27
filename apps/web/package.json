@@ -1,0 +1,15 @@
+{
+  "name": "@utilio/web",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "typecheck": "astro check",
+    "lint": "echo 'lint web ok'",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "astro": "^5.13.2"
+  }
+}

@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Modelo email inquilino">
+<h2>Plantillas para inquilino</h2>
+<textarea id="tpl">Asunto: Actualización IPC\nHola [Nombre], ...</textarea><button onclick="navigator.clipboard.writeText(tpl.value)">Copiar plantilla</button>
+<p><a href="/c/gestion-integral-alquiler">Gestión integral del alquiler</a></p>
+</BaseLayout>

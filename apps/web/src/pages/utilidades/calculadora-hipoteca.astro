@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Calculadora hipoteca">
+<h2>Calculadora de hipoteca</h2>
+<input id="principal" type="number" value="200000"/><input id="interes" type="number" value="3.2"/><input id="plazo" type="number" value="30"/>
+<button onclick="mort()">Calcular</button><pre id="r"></pre>
+<script>function mort(){const P=+principal.value;const i=(+interes.value/100)/12;const n=(+plazo.value*12);const q=P*(i/(1-Math.pow(1+i,-n)));r.textContent=`Cuota: ${q.toFixed(2)} €\nCoste total: ${(q*n).toFixed(2)} €`;};window.mort=mort;mort();</script>
+</BaseLayout>
