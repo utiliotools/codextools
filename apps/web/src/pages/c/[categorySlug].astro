@@ -2,6 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { categories, offers } from '../../data';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { categorySlug: category.slug }
+  }));
+}
+
 const { categorySlug } = Astro.params;
 const category = categories.find(c=>c.slug===categorySlug);
 if(!category) return Astro.redirect('/comparadores');
