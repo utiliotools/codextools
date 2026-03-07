@@ -1,0 +1,19 @@
+name = "utiliotools-worker"
+main = "src/index.ts"
+compatibility_date = "2026-02-27"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "utiliotools"
+database_id = "replace-in-prod"
+
+[[queues.producers]]
+queue = "jobs-sync"
+binding = "JOBS_QUEUE"
+
+[[queues.consumers]]
+queue = "jobs-sync"
+max_batch_size = 10
+
+[vars]
+POLICY_VERSION = "2026.02"

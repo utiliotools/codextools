@@ -1,0 +1,21 @@
+name: Nightly Content Sync
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sS -H "x-export-token: $EXPORT_TOKEN" "$EXPORT_URL" > data/export.json
+        env:
+          EXPORT_TOKEN: ${{ secrets.EXPORT_TOKEN }}
+          EXPORT_URL: ${{ secrets.EXPORT_URL }}
+      - run: |
+          git config user.email "bot@utiliotools.com"
+          git config user.name "utilio-bot"
+          git add data/export.json
+          git diff --cached --quiet || git commit -m "chore: nightly content sync"
+          git push

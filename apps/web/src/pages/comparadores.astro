@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories } from '../data';
+---
+<BaseLayout title="Comparadores inmobiliarios">
+  <h2>Categorías</h2>
+  {categories.map(c => <article class="card"><h3><a href={`/c/${c.slug}`}>{c.name}</a></h3><p>{c.intro}</p></article>)}
+</BaseLayout>

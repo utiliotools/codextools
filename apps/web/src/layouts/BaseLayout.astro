@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+const { title = 'UtilioTools', description='Herramientas para propietarios e inversores' } = Astro.props;
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <main>
+      <header><h1><a href="/">UtilioTools.com</a></h1><nav><a href="/comparadores">Comparadores</a> · <a href="/utilidades">Utilidades</a> · <a href="/metodologia">Metodología</a></nav></header>
+      <p class="note">Podemos recibir comisión si contratas desde enlaces afiliados.</p>
+      <slot />
+    </main>
+    <div id="cookie" class="card" style="position:fixed;bottom:10px;right:10px;max-width:400px">
+      <strong>Cookies</strong><p>Gestiona tus preferencias.</p>
+      <button onclick="saveConsent('accepted')">Aceptar</button>
+      <button onclick="saveConsent('rejected')">Rechazar</button>
+      <button onclick="saveConsent('custom')">Configurar</button>
+      <a href="/politica-cookies">Más info</a>
+    </div>
+    <script>
+      if(document.cookie.includes('consent_state=')) document.getElementById('cookie')?.remove();
+      async function saveConsent(state){
+        await fetch('https://utiliotools-worker.example/api/consent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({state,analytics:false,ads:false})});
+        document.getElementById('cookie')?.remove();
+      }
+      window.saveConsent=saveConsent;
+    </script>
+  </body>
+</html>

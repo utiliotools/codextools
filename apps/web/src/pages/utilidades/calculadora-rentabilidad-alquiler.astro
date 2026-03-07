@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Calculadora de rentabilidad de alquiler">
+  <h2>Calculadora de rentabilidad de alquiler</h2>
+  <input id="precio" type="number" placeholder="Precio compra" value="120000"/>
+  <input id="renta" type="number" placeholder="Renta mensual" value="900"/>
+  <input id="gastos" type="number" placeholder="Gastos anuales" value="1800"/>
+  <button onclick="calc()">Calcular</button>
+  <pre id="resultado"></pre>
+  <button onclick="copyResult()">Copiar resultado</button>
+  <script>
+    function calc(){
+      const p=Number(document.getElementById('precio').value);
+      const r=Number(document.getElementById('renta').value)*12;
+      const g=Number(document.getElementById('gastos').value);
+      const bruta=(r/p)*100; const neta=((r-g)/p)*100;
+      const txt=`Rentabilidad bruta: ${bruta.toFixed(2)}%\nRentabilidad neta: ${neta.toFixed(2)}%\nSensibilidad renta -10%: ${((r*0.9-g)/p*100).toFixed(2)}%`;
+      document.getElementById('resultado').textContent=txt;
+    }
+    function copyResult(){navigator.clipboard.writeText(document.getElementById('resultado').textContent||'');}
+    window.calc=calc;window.copyResult=copyResult;calc();
+  </script>
+</BaseLayout>

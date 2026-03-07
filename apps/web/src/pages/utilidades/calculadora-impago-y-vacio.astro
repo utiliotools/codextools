@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Calculadora impago y vacío">
+<h2>Calculadora de impago y vacío</h2>
+<input id="renta" type="number" value="850"/><input id="prob" type="range" min="0" max="1" step="0.01" value="0.1"/><input id="vacio" type="number" value="1"/><input id="seguro" type="number" value="300"/>
+<button onclick="run()">Calcular</button><pre id="out"></pre><a href="/c/seguro-impago-alquiler">Ver comparador</a>
+<script>function run(){const c=(+renta.value*12*+prob.value)+(+vacio.value*+renta.value);out.textContent=`Coste esperado anual: ${c.toFixed(2)}€\nCon seguro: ${(c-+seguro.value).toFixed(2)}€`;};window.run=run;run();</script>
+</BaseLayout>
