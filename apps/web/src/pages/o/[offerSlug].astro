@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { offers } from '../../data';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
   return offers.map((offer) => ({
     params: { offerSlug: offer.slug }
   }));
